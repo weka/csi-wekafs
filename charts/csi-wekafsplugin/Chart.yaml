@@ -6,24 +6,29 @@ maintainers:
     email: csi@weka.io
     url: https://weka.io
 sources:
-  - https://github.com/weka/csi-wekafs/tree/v2.9.7/charts/csi-wekafsplugin
+  - https://github.com/weka/csi-wekafs/tree/v2.9.8/charts/csi-wekafsplugin
 home: https://github.com/weka/csi-wekafs
 icon: https://weka.github.io/csi-wekafs/logo.png
 type: application
-version: 2.9.7
-appVersion: v2.9.7
+version: 2.9.8
+appVersion: v2.9.8
 keywords: [storage, filesystem, HPC]
 annotations:
   artifacthub.io/category: "storage"
   artifacthub.io/prerelease: "false"
-  artifacthub.io/containsSecurityUpdates: "false"
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/license: Apache-2.0
   artifacthub.io/signKey: |
     fingerprint: BA9F2D31BE9193E01FA17450BCE0A5CF67AC0C59
     url: https://weka.github.io/csi-wekafs/csi-public.gpg
   artifacthub.io/changes: |-
-    - description: 'fix: don''t mount to set volume root permissions unless the StorageClass asks for it'
+    - description: 'fix(deps): resolve known vulnerabilities in dependencies and the Go toolchain'
+      kind: security
+      links:
+        - name: 'PR #848'
+          url: https://github.com/weka/csi-wekafs/pull/848
+    - description: 'fix: run the driver image as non-root by default'
       kind: fixed
       links:
-        - name: 'PR #836'
-          url: https://github.com/weka/csi-wekafs/pull/836
+        - name: 'PR #845'
+          url: https://github.com/weka/csi-wekafs/pull/845
