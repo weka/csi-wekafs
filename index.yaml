@@ -4,6 +4,48 @@ entries:
   - annotations:
       artifacthub.io/category: storage
       artifacthub.io/changes: |-
+        - description: 'fix(deps): resolve known vulnerabilities in dependencies and the Go toolchain'
+          kind: security
+          links:
+            - name: 'PR #848'
+              url: https://github.com/weka/csi-wekafs/pull/848
+        - description: 'fix: run the driver image as non-root by default'
+          kind: fixed
+          links:
+            - name: 'PR #845'
+              url: https://github.com/weka/csi-wekafs/pull/845
+      artifacthub.io/containsSecurityUpdates: "true"
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/prerelease: "false"
+      artifacthub.io/signKey: |
+        fingerprint: BA9F2D31BE9193E01FA17450BCE0A5CF67AC0C59
+        url: https://weka.github.io/csi-wekafs/csi-public.gpg
+    apiVersion: v2
+    appVersion: v2.9.8
+    created: "2026-12-30T14:35:19.175305056Z"
+    description: Helm chart for Deployment of WekaIO Container Storage Interface (CSI)
+      plugin for WekaFS - the world fastest filesystem
+    digest: b7fa77c2768f033eaad47f779fa7fd5faf4adb6040f94e4174f251bd1ed54425
+    home: https://github.com/weka/csi-wekafs
+    icon: https://weka.github.io/csi-wekafs/logo.png
+    keywords:
+    - storage
+    - filesystem
+    - HPC
+    maintainers:
+    - email: csi@weka.io
+      name: WekaIO, Inc.
+      url: https://weka.io
+    name: csi-wekafsplugin
+    sources:
+    - https://github.com/weka/csi-wekafs/tree/v2.9.8/charts/csi-wekafsplugin
+    type: application
+    urls:
+    - https://github.com/weka/csi-wekafs/releases/download/v2.9.8/csi-wekafsplugin-2.9.8.tgz
+    version: 2.9.8
+  - annotations:
+      artifacthub.io/category: storage
+      artifacthub.io/changes: |-
         - description: 'fix: don''t mount to set volume root permissions unless the StorageClass asks for it'
           kind: fixed
           links:
@@ -1763,4 +1805,4 @@ entries:
     urls:
     - https://weka.github.io/csi-wekafs/csi-wekafsplugin-0.6.2-0.tgz
     version: 0.6.2-0
-generated: "2026-10-14T07:45:43.920077332Z"
+generated: "2026-12-30T14:35:19.175406469Z"
