@@ -69,4 +69,7 @@ COPY --from=go-builder /bin/wait-for-leader /wait-for-leader
 COPY --from=go-builder /src/locar /locar
 ARG binary=/bin/wekafsplugin
 EXPOSE 2049 111/tcp 111/udp
+# Default to a non-root user, as Red Hat certification requires (RunAsNonRoot). The driver itself needs
+# root to mount, so whatever deploys this image must set runAsUser: 0 on the plugin containers.
+USER 65532:65532
 ENTRYPOINT ["/wekafsplugin"]

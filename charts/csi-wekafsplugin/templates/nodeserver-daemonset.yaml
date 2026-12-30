@@ -56,6 +56,8 @@ spec:
         - name: wekafs
           securityContext:
             privileged: true
+            # The image defaults to a non-root user, but mounting needs root
+            runAsUser: 0
           image: {{ .Values.images.csidriver }}:v{{ .Values.images.csidriverTag }}
           imagePullPolicy: Always
           args:
