@@ -52,3 +52,7 @@ RUN curl -sSL -o /locar https://github.com/weka/locar/releases/download/${LOCAR_
 COPY --chmod=755 ./build/${TARGETOS}-${TARGETARCH}/wekafsplugin /wekafsplugin
 # The controller Deployment gates its sidecars on this, so the image is unusable without it.
 COPY --chmod=755 ./build/${TARGETOS}-${TARGETARCH}/wait-for-leader /wait-for-leader
+
+# Default to a non-root user, as Red Hat certification requires (RunAsNonRoot). The driver itself needs
+# root to mount, so whatever deploys this image must set runAsUser: 0 on the plugin containers.
+USER 65532:65532
