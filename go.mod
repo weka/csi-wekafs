@@ -2,6 +2,8 @@ module github.com/wekafs/csi-wekafs
 
 go 1.26.0
 
+toolchain go1.26.12
+
 require (
 	github.com/container-storage-interface/spec v1.11.0
 	github.com/google/go-querystring v1.2.0
